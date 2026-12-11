@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ifte Kharul Islam Nihal | QA Engineer</title>
+  <meta name="description" content="QA engineer in Dhaka. Three projects with the code and the tests: a lunch alarm app, a Java and Playwright suite for a food-delivery platform, and a wallet API test suite.">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta property="og:title" content="Ifte Kharul Islam Nihal | QA Engineer">
+  <meta property="og:description" content="I wrote an app, then wrote 120 tests to break it. Three QA projects with the code and the test results.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#top">Ifte Kharul Islam Nihal</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">QA engineer in Dhaka</p>
+    <div class="rule" aria-hidden="true"></div>
+    <h1>I wrote an app, then wrote <em>120 tests</em> to break it.</h1>
+    <p class="intro">I'm Nihal. I test web, Android and iOS apps and the APIs behind them, and I build small projects to practise on. Three of them are below, with the code and what each test suite checks.</p>
+  </div>
+</section>
+
+<section class="figures" aria-label="At a glance">
+  <ul class="wrap">
+    <li><b>120</b><span>automated tests on MoneRekho, all passing</span></li>
+    <li><b>11</b><span>end-to-end flows on a food-delivery platform</span></li>
+    <li><b>93%</b><span>coverage across 32 wallet API tests</span></li>
+    <li><b>Jan 2026</b><span>Jr. SQA Engineer at Nasir Systex Solution</span></li>
+  </ul>
+</section>
+
+<div id="work" class="work wrap">
+
+  <!-- 01 MoneRekho -->
+  <article class="project" id="monerekho">
+    <aside class="side">
+      <div class="num" aria-hidden="true">01</div>
+      <h2>MoneRekho</h2>
+      <p class="tag">An app that rings your phone when the lunch menu is posted.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Developer and QA owner</dd></div>
+        <div><dt>Type</dt><dd>Personal project, Nov 2026</dd></div>
+        <div><dt>Built with</dt><dd class="mono">TypeScript, Fastify, PostgreSQL, Next.js, Expo, Kotlin, Vitest</dd></div>
+      </dl>
+      <a class="code-link" href="https://github.com/Clashi07/MoneRekhoApp">View the code on GitHub</a>
+    </aside>
+
+    <div class="body">
+      <div>
+        <p class="lede">MoneRekho watches the lunch-ordering site Khabo Ki. When the day's menu goes up, it sends one notice. If you haven't read it, it reminds you every 30 minutes, up to three times. Once ordering closes, it stays quiet.</p>
+        <p class="lede">On Android the alarm rings at full volume, even on vibrate or silent, and stops by itself after 3 minutes.</p>
+      </div>
+
+      <div class="screens" role="group" aria-label="Screens from the app">
+        <figure>
+          <img src="assets/app-signup.png" width="416" height="885" alt="MoneRekho sign-up screen with an email and password field and a Create account button" loading="lazy">
+          <figcaption>Create an account.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-khaboki-login.png" width="401" height="812" alt="Khabo Ki login screen asking for a phone number and password, with a note that the password is stored encrypted" loading="lazy">
+          <figcaption>Log in to Khabo Ki once. The password is stored encrypted and can be deleted at any time.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-alarm-settings.png" width="389" height="421" alt="Settings with a lunch alarm toggle that rings at full volume even on vibrate or silent, and a vibration toggle" loading="lazy">
+          <figcaption>Alarm settings. Stops with the red Stop button.</figcaption>
+        </figure>
+      </div>
+
+      <section class="block">
+        <h3>The rules</h3>
+        <ol class="steps">
+          <li><span><strong>Menu posted.</strong> One notice goes out, with the alarm on Android.</span></li>
+          <li><span><strong>Not read.</strong> A reminder every 30 minutes, at most three, and nothing in between.</span></li>
+          <li><span><strong>Read.</strong> Reading the notice, or a reminder, stops the reminders.</span></li>
+          <li><span><strong>Ordering closed.</strong> Nothing more is sent. If the page is already closed when it is first seen, nothing is sent at all.</span></li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h3>How I tested it</h3>
+        <p class="plain">Each rule above became a test. 109 tests cover the API and 11 cover the encryption. All 120 pass, on an in-memory database with fake push senders, so a run needs no phone.</p>
+        <table class="spec" style="margin-top:24px">
+          <tbody>
+            <tr><th scope="row">Sign-up and login</th><td>Duplicate emails, weak passwords and wrong credentials are rejected. Logging out ends the session.</td></tr>
+            <tr><th scope="row">Duplicate events</th><td>The same event sent twice is stored once, even after the first copy was deleted.</td></tr>
+            <tr><th scope="row">Lunch reminders</th><td>Every 30 minutes, capped at three. Reading stops them. None after ordering closes.</td></tr>
+            <tr><th scope="row">Abuse limits</th><td>Sign-up, login and credential guessing are rate limited.</td></tr>
+            <tr><th scope="row">Secrets</th><td>Stored secrets are encrypted at rest and never returned by the API.</td></tr>
+            <tr><th scope="row">Unsafe URLs</th><td>The SSRF guard rejects dangerous URLs.</td></tr>
+            <tr><th scope="row">Push delivery</th><td>A failed send is retried without re-sending to devices that already got it. A device the push service reports gone is removed.</td></tr>
+            <tr><th scope="row">Encryption</th><td>A sealed message opens only with the matching private key, and tampering is detected. The JavaScript version is byte-compatible with libsodium.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="plain">MoneRekho is a general notification hub. GitHub, Slack, Telegram, website watchers and plain scripts can all send to it. The lunch connector for Khabo Ki is the one that rings an alarm.</p>
+    </div>
+  </article>
+
+  <!-- 02 Food delivery -->
+  <article class="project" id="food-platform">
+    <aside class="side">
+      <div class="num" aria-hidden="true">02</div>
+      <h2>Food delivery platform, end to end</h2>
+      <p class="tag">One Java project that drives every side of a food-delivery platform.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>QA automation engineer</dd></div>
+        <div><dt>Type</dt><dd>Personal project, 2026 to now</dd></div>
+        <div><dt>Built with</dt><dd class="mono">Java 17, Playwright, TestNG, Maven, Allure, Docker</dd></div>
+      </dl>
+      <a class="code-link" href="https://github.com/Clashi07/Food-Project-Using-Java-and-Playwright">View the code on GitHub</a>
+    </aside>
+
+    <div class="body">
+      <p class="lede">A food-delivery platform has four sides. Customers order on a website, restaurants and admins each work in their own portal, and drivers use an app. This project tests all four from one Maven project, written in Java with Playwright and the Page Object Model.</p>
+
+      <ul class="stats" aria-label="The suite in numbers">
+        <li><b>11</b><span>end-to-end flows</span></li>
+        <li><b>12</b><span>phases in the main flow</span></li>
+        <li><b>14</b><span>phases with the real driver app</span></li>
+        <li><b>11</b><span>negative-path tests</span></li>
+      </ul>
+
+      <section class="block">
+        <h3>The main flow, one test in twelve phases</h3>
+        <p class="plain" style="margin-bottom:22px">It runs in one browser with three windows, for the admin, the restaurant and the customer.</p>
+        <ol class="phases">
+          <li><span>Admin creates the restaurant</span><span class="who">Admin</span></li>
+          <li><span>Restaurant adds a category and a food</span><span class="who">Restaurant</span></li>
+          <li><span>Customer places an order with delivery instructions</span><span class="who">Customer</span></li>
+          <li><span>Restaurant accepts the order</span><span class="who">Restaurant</span></li>
+          <li><span>Driver accepts and arrives while the food is prepared</span><span class="who">Driver, API</span></li>
+          <li><span>Customer chats with the driver</span><span class="who">Customer, driver</span></li>
+          <li><span>Restaurant marks the order Ready for Pickup</span><span class="who">Restaurant</span></li>
+          <li><span>Customer sees the driver coming, live in the chat</span><span class="who">Customer, driver</span></li>
+          <li><span>Driver picks up and delivers, with photo proof</span><span class="who">Driver, API</span></li>
+          <li><span>Restaurant turns Accepting Orders off</span><span class="who">Restaurant</span></li>
+          <li><span>Restaurant activation is turned off</span><span class="who">Admin, API</span></li>
+          <li><span>Admin suspends the restaurant</span><span class="who">Admin</span></li>
+        </ol>
+        <p class="note">A failed phase skips only the phases that depend on it. If phase 2 fails there is no food to order, so ordering is skipped. If the chat phase fails, nothing else is skipped.</p>
+      </section>
+
+      <section class="block">
+        <h3>Negative paths</h3>
+        <p class="plain">Eleven more tests start from a problem someone reported. Each one reproduces it live first and saves screenshots as evidence. Two of the confirmed bugs they document:</p>
+        <table class="spec" style="margin-top:22px">
+          <tbody>
+            <tr><th scope="row">No warning</th><td>A restaurant that is not accepting orders still takes the order, and the customer sees no message.</td></tr>
+            <tr><th scope="row">Cancel Order</th><td>The Cancel Order button does nothing.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block">
+        <h3>Reports</h3>
+        <p class="plain">Every run produces an Allure report. A Google Sheet gets one row per flow, with each phase marked Pass, Fail or Skipped. Failures come with screenshots and one copy-ready error block. The real driver test runs the actual Android app on a phone over adb.</p>
+      </section>
+    </div>
+  </article>
+
+  <!-- 03 Wallet -->
+  <article class="project" id="wallet-api">
+    <aside class="side">
+      <div class="num" aria-hidden="true">03</div>
+      <h2>Wallet and payment API</h2>
+      <p class="tag">An API I wrote so there would be something real to test.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>QA engineer, API and database</dd></div>
+        <div><dt>Type</dt><dd>Personal project, Nov 2026</dd></div>
+        <div><dt>Built with</dt><dd class="mono">Python, PyTest, SQLite, OpenAPI, GitHub Actions</dd></div>
+      </dl>
+      <a class="code-link" href="https://github.com/Clashi07/wallet-api-qa-suite">View the code on GitHub</a>
+    </aside>
+
+    <div class="body">
+      <p class="lede">A small wallet API with transfers, merchant fees, refunds and settlement, backed by a SQLite ledger. The API exists so it can be tested. The value is in the tests.</p>
+
+      <ul class="stats" aria-label="The suite in numbers">
+        <li><b>32</b><span>tests</span></li>
+        <li><b>93%</b><span>code coverage</span></li>
+        <li><b>3</b><span>groups: API, database, integration</span></li>
+        <li><b>CI</b><span>runs on every push in GitHub Actions</span></li>
+      </ul>
+
+      <section class="block">
+        <h3>One of the database checks</h3>
+        <div class="receipt" role="img" aria-label="Example ledger for a 1,000.00 merchant payment: payer minus 1,000.00, merchant plus 981.50, fee wallet plus 18.50, total 0.00">
+          <div class="head">Merchant payment of 1,000.00, fee 1.85%</div>
+          <div class="row"><span>payer wallet</span><span>-1,000.00</span></div>
+          <div class="row"><span>merchant wallet</span><span>+981.50</span></div>
+          <div class="row"><span>fee wallet</span><span>+18.50</span></div>
+          <div class="row sum"><span>ledger total</span><span>0.00</span></div>
+        </div>
+        <p class="receipt-cap">Every transaction's ledger lines must add up to zero. A separate test also checks that wallet balances match the ledger history and that the total amount of money never changes.</p>
+      </section>
+
+      <section class="block">
+        <h3>What the tests cover</h3>
+        <table class="spec">
+          <tbody>
+            <tr><th scope="row">Bad input</th><td>Zero, negative, three-decimal, non-numeric and over-limit amounts. Unknown wallets, same-wallet transfers, missing fields, malformed JSON, and a missing or wrong API key.</td></tr>
+            <tr><th scope="row">Double taps</th><td>The same Idempotency-Key charges once. The key reused with a different amount returns 409. Five concurrent requests charge once, and concurrent spends never overdraw a wallet.</td></tr>
+            <tr><th scope="row">Refunds</th><td>The full amount is returned and the fee reversed. A second refund is rejected, and a settled payment cannot be refunded.</td></tr>
+            <tr><th scope="row">Database</th><td>No negative balances. Failed transfers leave no rows. Fees round to the paisa.</td></tr>
+            <tr><th scope="row">Settlement</th><td>Refunded payments are excluded. Net equals gross minus fees and matches the merchant balance. A payment never settles twice.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </article>
+
+</div>
+
+<section class="about" id="about">
+  <div class="wrap cols">
+    <h2>About</h2>
+    <div>
+      <div class="entry">
+        <h3>Jr. SQA Engineer, Nasir Systex Solution</h3>
+        <p class="when">Jan 2026 to now</p>
+        <p>Functional, regression, smoke and exploratory testing of web apps and of native and hybrid apps on Android and iOS. REST API testing in Postman. Bugs written up in Jira with steps, severity and evidence. Selenium (Java) automation in Jenkins.</p>
+      </div>
+      <div class="entry">
+        <h3>BSc in Computer Science and Engineering, BRAC University</h3>
+        <p class="when">Graduated May 2026</p>
+        <p>Thesis on privacy-preserving retrieval-augmented generation, using federated learning and differential privacy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>I'm looking for a QA Engineer role. Remote is fine.</h2>
+    <ul>
+      <li><span>Email</span><a href="mailto:nihalislam07@gmail.com">nihalislam07@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Clashi07">github.com/Clashi07</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ifte-kharul-islam-nihal-717550229">Ifte Kharul Islam Nihal</a></li>
+    </ul>
+    <p class="foot">Ifte Kharul Islam Nihal. Dhaka, Bangladesh.</p>
+  </div>
+</footer>
+
+</body>
+</html>
